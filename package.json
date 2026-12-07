@@ -2,8 +2,8 @@
   "name": "adalabs-terminal",
   "displayName": "AdaLabs Terminal",
   "publisher": "AbhishekChoudhury",
-  "description": "Twenty hand-tuned VS Code themes — 10 dark (Obsidian to Dusk) and 10 light (Snow to Stone) — where the editor, sidebar, terminal, syntax and icons all share one palette.",
-  "version": "2.0.0",
+  "description": "Twenty-eight hand-tuned VS Code themes — 14 dark and 14 light, including minimalist monochrome, green-screen and amber sets — where the editor, sidebar, terminal, syntax and icons all share one palette.",
+  "version": "2.1.0",
   "icon": "assets/icon.png",
   "license": "MIT",
   "author": {
@@ -37,7 +37,12 @@
     "terminal",
     "syntax",
     "low contrast",
-    "adalabs"
+    "adalabs",
+    "minimal",
+    "monochrome",
+    "black and white",
+    "green",
+    "amber"
   ],
   "galleryBanner": {
     "color": "#111111",
@@ -102,6 +107,26 @@
         "path": "./themes/dusk.json"
       },
       {
+        "label": "AdaLabs Mono",
+        "uiTheme": "vs-dark",
+        "path": "./themes/mono.json"
+      },
+      {
+        "label": "AdaLabs Phosphor",
+        "uiTheme": "vs-dark",
+        "path": "./themes/phosphor.json"
+      },
+      {
+        "label": "AdaLabs Amber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/amber.json"
+      },
+      {
+        "label": "AdaLabs Frost",
+        "uiTheme": "vs-dark",
+        "path": "./themes/frost.json"
+      },
+      {
         "label": "AdaLabs Snow",
         "uiTheme": "vs",
         "path": "./themes/snow.json"
@@ -150,6 +175,26 @@
         "label": "AdaLabs Stone",
         "uiTheme": "vs",
         "path": "./themes/stone.json"
+      },
+      {
+        "label": "AdaLabs Porcelain",
+        "uiTheme": "vs",
+        "path": "./themes/porcelain.json"
+      },
+      {
+        "label": "AdaLabs Fern",
+        "uiTheme": "vs",
+        "path": "./themes/fern.json"
+      },
+      {
+        "label": "AdaLabs Indigo",
+        "uiTheme": "vs",
+        "path": "./themes/indigo.json"
+      },
+      {
+        "label": "AdaLabs Vermilion",
+        "uiTheme": "vs",
+        "path": "./themes/vermilion.json"
       }
     ]
   }

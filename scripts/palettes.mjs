@@ -97,6 +97,48 @@ export const palettes = [
     ansi: { red: "#F59E9E", green: "#B8E3B0", yellow: "#F5C890", blue: "#9CCFF2", magenta: "#C4B0FF", cyan: "#8FDCD6" },
   },
 
+  // ─────────────────────── MINIMAL · DARK ───────────────────────
+  // Two-tone themes: one ink color on black, syntax told apart by lightness
+  // rather than hue. Terminal ANSI keeps real hues (muted) so diffs, test
+  // results and errors still read at a glance. Text never uses pure #FFFFFF
+  // on pure #000000, which blooms on OLED and glares on LCD/LED panels.
+  {
+    slug: "mono", name: "Mono", type: "dark", minimal: true, keywordStyle: "bold",
+    blurb: "Pure black and white. Grayscale syntax, bold keywords, nothing else.",
+    bg: "#000000", bg2: "#000000", bg3: "#121212", bg4: "#242424", border: "#2A2A2A",
+    fg: "#D9D9D9", fgStrong: "#F5F5F5", muted: "#A3A3A3", faint: "#626262",
+    accent: "#F5F5F5", accentFg: "#000000",
+    syntax: { keyword: "#F5F5F5", func: "#F5F5F5", type: "#C2C2C2", string: "#8F8F8F", number: "#ADADAD", prop: "#D9D9D9", comment: "#6B6B6B", regex: "#ADADAD", op: "#7F7F7F" },
+    ansi: { red: "#F28B82", green: "#A8D5A2", yellow: "#E6CF8F", blue: "#9DB8E6", magenta: "#C9A9E0", cyan: "#93CFCF" },
+  },
+  {
+    slug: "phosphor", name: "Phosphor", type: "dark", minimal: true,
+    blurb: "Green-screen terminal on OLED black, softened for all-day reading.",
+    bg: "#000000", bg2: "#000000", bg3: "#0A160E", bg4: "#13281A", border: "#173320",
+    fg: "#B4EBC2", fgStrong: "#DCFFE4", muted: "#6FAE80", faint: "#3A6A48",
+    accent: "#45F584", accentFg: "#000000",
+    syntax: { keyword: "#45F584", func: "#DCFFE4", type: "#8FE3C6", string: "#C6E88C", number: "#7FF0E0", prop: "#9CCFAA", comment: "#548A63", regex: "#E0F57A", op: "#74B585" },
+    ansi: { red: "#FF7A72", green: "#45F584", yellow: "#E8E07A", blue: "#78BFFF", magenta: "#D39CFF", cyan: "#5EEBD3" },
+  },
+  {
+    slug: "amber", name: "Amber", type: "dark", minimal: true,
+    blurb: "Amber-monitor glow on warm black, easy on the eyes at night.",
+    bg: "#0B0905", bg2: "#070603", bg3: "#1A140B", bg4: "#271E11", border: "#2C2214",
+    fg: "#F0D4A4", fgStrong: "#FFEACB", muted: "#B08F5E", faint: "#6A5434",
+    accent: "#FFB224", accentFg: "#0B0905",
+    syntax: { keyword: "#FFB224", func: "#FFF0D6", type: "#F5A266", string: "#D8CB8C", number: "#FF9166", prop: "#E0BC8A", comment: "#8C7350", regex: "#FFD866", op: "#BF9C6A" },
+    ansi: { red: "#FF7062", green: "#B8D97A", yellow: "#FFC94D", blue: "#8FB0E0", magenta: "#E09AC8", cyan: "#8CCFC0" },
+  },
+  {
+    slug: "frost", name: "Frost", type: "dark", minimal: true,
+    blurb: "Ice-blue ink on blue-black, cool and crisp on any panel.",
+    bg: "#07090D", bg2: "#040609", bg3: "#10161E", bg4: "#19212C", border: "#1C2531",
+    fg: "#D3E2EF", fgStrong: "#F0F7FF", muted: "#8AA0B4", faint: "#4C5E70",
+    accent: "#7CD3FF", accentFg: "#040609",
+    syntax: { keyword: "#7CD3FF", func: "#EAF5FF", type: "#A9C2FF", string: "#9FE6DD", number: "#C4B5FF", prop: "#B6CADC", comment: "#62778B", regex: "#86F0D0", op: "#8FA3B6" },
+    ansi: { red: "#FF808A", green: "#8FE3B0", yellow: "#F0D58C", blue: "#7CB4FF", magenta: "#C4A6FF", cyan: "#7CD3FF" },
+  },
+
   // ───────────────────────────── LIGHT ─────────────────────────────
   {
     slug: "snow", name: "Snow", type: "light",
@@ -187,5 +229,46 @@ export const palettes = [
     accent: "#3D5A80", accentFg: "#FFFFFF",
     syntax: { keyword: "#2C4C85", func: "#1A5C5C", type: "#73397A", string: "#3A6419", number: "#8C4500", prop: "#4C4A56", comment: "#615F57", regex: "#932C4B", op: "#4F4D47" },
     ansi: { red: "#9E2F2F", green: "#3A6419", yellow: "#7A5200", blue: "#2C4C85", magenta: "#73397A", cyan: "#1A5C5C" },
+  },
+
+  // ─────────────────────── MINIMAL · LIGHT ───────────────────────
+  // Black (or one dark ink) on near-white. Backgrounds stay just off pure
+  // white to cut glare on bright LCD/LED panels; borders are strong enough
+  // to survive washed-out IPS and low-gamut screens.
+  {
+    slug: "porcelain", name: "Porcelain", type: "light", minimal: true, keywordStyle: "bold",
+    blurb: "Black on off-white. Grayscale syntax, bold keywords, nothing else.",
+    bg: "#FAFAF9", bg2: "#F1F1EF", bg3: "#E8E8E5", bg4: "#D9D9D5", border: "#D9D9D5",
+    fg: "#1C1C1C", fgStrong: "#000000", muted: "#595959", faint: "#999999",
+    accent: "#111111", accentFg: "#FFFFFF",
+    syntax: { keyword: "#000000", func: "#000000", type: "#3D3D3D", string: "#666666", number: "#555555", prop: "#1C1C1C", comment: "#858585", regex: "#555555", op: "#6E6E6E" },
+    ansi: { red: "#B3261E", green: "#2E7D32", yellow: "#8A6100", blue: "#1F5FAD", magenta: "#7B3FA0", cyan: "#0F6E73" },
+  },
+  {
+    slug: "fern", name: "Fern", type: "light", minimal: true,
+    blurb: "Deep green ink on white, the light twin of Phosphor.",
+    bg: "#FBFCFA", bg2: "#F1F5F1", bg3: "#E6EDE7", bg4: "#D3DFD6", border: "#D5E0D8",
+    fg: "#14261A", fgStrong: "#06130A", muted: "#486150", faint: "#8DA394",
+    accent: "#0A7A3A", accentFg: "#FFFFFF",
+    syntax: { keyword: "#0A7A3A", func: "#0F3D22", type: "#1F6B5C", string: "#5A6614", number: "#2D6E1F", prop: "#3A5544", comment: "#6E8575", regex: "#6E7A00", op: "#506656" },
+    ansi: { red: "#B3261E", green: "#0A7A3A", yellow: "#7A6200", blue: "#1F5F9B", magenta: "#7B3F9E", cyan: "#0F6E6E" },
+  },
+  {
+    slug: "indigo", name: "Indigo", type: "light", minimal: true,
+    blurb: "Fountain-pen indigo on white paper, quiet and precise.",
+    bg: "#FBFBFD", bg2: "#F2F3F8", bg3: "#E8EAF3", bg4: "#D6DAEA", border: "#D8DCEB",
+    fg: "#151A33", fgStrong: "#070B1F", muted: "#4F5675", faint: "#9096B0",
+    accent: "#2E40C8", accentFg: "#FFFFFF",
+    syntax: { keyword: "#2E40C8", func: "#111845", type: "#4E3AAE", string: "#1D5A87", number: "#5B37A0", prop: "#3B4470", comment: "#737A99", regex: "#2F5FB0", op: "#555C7A" },
+    ansi: { red: "#B42838", green: "#2B7245", yellow: "#845E00", blue: "#2E40C8", magenta: "#7A3AB0", cyan: "#0B6584" },
+  },
+  {
+    slug: "vermilion", name: "Vermilion", type: "light", minimal: true,
+    blurb: "Black ink and a single vermilion stamp on warm white.",
+    bg: "#FBFAF7", bg2: "#F3F1EC", bg3: "#EAE7E0", bg4: "#DCD7CD", border: "#DDD8CF",
+    fg: "#1E1C19", fgStrong: "#0A0907", muted: "#5C5750", faint: "#A09A90",
+    accent: "#C8321C", accentFg: "#FFFFFF",
+    syntax: { keyword: "#C02E1A", func: "#0A0907", type: "#34302B", string: "#6E6860", number: "#A63A1E", prop: "#5A554E", comment: "#857F75", regex: "#8C3A2A", op: "#6B665E" },
+    ansi: { red: "#B8281A", green: "#3A7029", yellow: "#875F00", blue: "#2F5A8F", magenta: "#8A3A7A", cyan: "#1F6A6E" },
   },
 ];

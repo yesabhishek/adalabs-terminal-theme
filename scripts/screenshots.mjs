@@ -15,7 +15,8 @@ const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 function page(p) {
   const t = JSON.parse(readFileSync(join(root, "themes", `${p.slug}.json`), "utf8"));
   const c = t.colors, s = p.syntax;
-  const k = (role, text, extra = "") => `<span style="color:${s[role]};${extra}">${esc(text)}</span>`;
+  const weight = role => (role === "keyword" && p.keywordStyle === "bold" ? "font-weight:700;" : "");
+  const k = (role, text, extra = "") => `<span style="color:${s[role]};${weight(role)}${extra}">${esc(text)}</span>`;
   const v = (text) => `<span style="color:${c["editor.foreground"]}">${esc(text)}</span>`;
   const o = (text) => k("op", text);
   const br = (n, text) => `<span style="color:${c[`editorBracketHighlight.foreground${n}`]}">${esc(text)}</span>`;
