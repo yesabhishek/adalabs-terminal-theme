@@ -16,13 +16,22 @@ const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return toHex(A.map((v, 
 const alpha = (h, a) => "#" + hex(h).toUpperCase() + Math.round(a * 255).toString(16).padStart(2, "0").toUpperCase();
 const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+// A gray accent (white, black, near-fg) can't tint selections or the cursor,
+// so those fall back to the keyword color / strongest text.
+const isNeutral = (h) => { const c = rgb(h); return Math.max(...c) - Math.min(...c) < 16; };
+
+const ansiWhiteLight = (p) => mix(p.muted, p.faint, 0.45);
 
 // ── workbench colors ──────────────────────────────────────────
 function workbench(p) {
   const dark = p.type === "dark";
   const s = p.syntax, a = p.ansi;
-  const sel = alpha(p.accent === p.fg || p.accent === "#111111" ? s.keyword : p.accent, dark ? 0.28 : 0.2);
-  const selInactive = alpha(p.accent === p.fg || p.accent === "#111111" ? s.keyword : p.accent, dark ? 0.16 : 0.12);
+  const tint = isNeutral(p.accent) ? s.keyword : p.accent;
+  const sel = alpha(tint, dark ? 0.28 : 0.2);
+  const selInactive = alpha(tint, dark ? 0.16 : 0.12);
+  const cursor = isNeutral(p.accent) ? p.fgStrong : p.accent;
+  // Minimal themes draw syntax from one hue, so graph lanes use ANSI hues instead.
+  const lanes = p.minimal ? [a.blue, a.green, a.magenta, a.yellow, a.cyan] : [s.keyword, s.string, s.type, s.number, s.func];
   const hover = dark ? mix(p.bg2, p.fg, 0.06) : mix(p.bg2, p.fgStrong, 0.05);
   const listActive = dark ? mix(p.bg2, p.fg, 0.12) : mix(p.bg2, p.fgStrong, 0.09);
   const find = s.number;
@@ -153,7 +162,7 @@ function workbench(p) {
     // editor
     "editor.background": p.bg,
     "editor.foreground": p.fg,
-    "editorCursor.foreground": p.accent === "#111111" || p.accent === p.fg ? p.fgStrong : p.accent,
+    "editorCursor.foreground": cursor,
     "editorCursor.background": p.bg,
     "editorLineNumber.foreground": p.faint,
     "editorLineNumber.activeForeground": p.fg,
@@ -391,7 +400,7 @@ function workbench(p) {
     "terminal.findMatchHighlightBackground": alpha(find, 0.2),
     "terminal.dropBackground": alpha(p.accent, 0.14),
     "terminal.tab.activeBorder": p.accent,
-    "terminalCursor.foreground": p.accent === "#111111" || p.accent === p.fg ? p.fgStrong : p.accent,
+    "terminalCursor.foreground": cursor,
     "terminalCursor.background": p.bg,
     "terminalCommandDecoration.defaultBackground": p.faint,
     "terminalCommandDecoration.successBackground": a.green,
@@ -401,8 +410,10 @@ function workbench(p) {
     "terminalStickyScroll.background": p.bg,
     "terminal.ansiBlack": dark ? mix(p.bg, "#000000", 0.4) : p.fgStrong,
     "terminal.ansiBrightBlack": dark ? p.faint : p.muted,
-    "terminal.ansiWhite": dark ? p.fg : p.bg4,
-    "terminal.ansiBrightWhite": dark ? p.fgStrong : p.bg3,
+    // On light backgrounds "white" text must still be readable (tools print
+    // with it assuming a dark terminal), so it maps to mid grays.
+    "terminal.ansiWhite": dark ? p.fg : ansiWhiteLight(p),
+    "terminal.ansiBrightWhite": dark ? p.fgStrong : mix(ansiWhiteLight(p), p.bg, 0.25),
     "terminal.ansiRed": a.red,
     "terminal.ansiBrightRed": brightOf(a.red),
     "terminal.ansiGreen": a.green,
@@ -443,14 +454,14 @@ function workbench(p) {
     "gitDecoration.submoduleResourceForeground": a.blue,
     "gitDecoration.stageModifiedResourceForeground": a.yellow,
     "gitDecoration.stageDeletedResourceForeground": a.red,
-    "scmGraph.foreground1": s.keyword,
-    "scmGraph.foreground2": s.string,
-    "scmGraph.foreground3": s.type,
-    "scmGraph.foreground4": s.number,
-    "scmGraph.foreground5": s.func,
-    "scmGraph.historyItemRefColor": s.keyword,
-    "scmGraph.historyItemRemoteRefColor": s.type,
-    "scmGraph.historyItemBaseRefColor": s.number,
+    "scmGraph.foreground1": lanes[0],
+    "scmGraph.foreground2": lanes[1],
+    "scmGraph.foreground3": lanes[2],
+    "scmGraph.foreground4": lanes[3],
+    "scmGraph.foreground5": lanes[4],
+    "scmGraph.historyItemRefColor": lanes[0],
+    "scmGraph.historyItemRemoteRefColor": lanes[2],
+    "scmGraph.historyItemBaseRefColor": lanes[3],
 
     // diff & merge
     "diffEditor.insertedTextBackground": alpha(a.green, dark ? 0.2 : 0.2),
@@ -617,12 +628,13 @@ function workbench(p) {
 // ── syntax ────────────────────────────────────────────────────
 function tokenColors(p) {
   const s = p.syntax, a = p.ansi;
+  const kw = p.keywordStyle ?? "";
   const t = (name, scope, foreground, fontStyle) => ({ name, scope, settings: fontStyle === undefined ? { foreground } : { foreground, fontStyle } });
   return [
     t("Comments", ["comment", "punctuation.definition.comment", "string.quoted.docstring", "comment.block.documentation"], s.comment, "italic"),
     t("Doc tags", ["storage.type.class.jsdoc", "entity.name.type.instance.jsdoc", "keyword.other.phpdoc", "comment.block.documentation storage"], mix(s.comment, s.keyword, 0.5), "italic"),
-    t("Keywords", ["keyword", "keyword.control", "storage.type", "storage.modifier", "keyword.other.unit"], s.keyword, ""),
-    t("Imports", ["keyword.control.import", "keyword.control.export", "keyword.control.from", "keyword.import", "keyword.control.as"], s.keyword, ""),
+    t("Keywords", ["keyword", "keyword.control", "storage.type", "storage.modifier", "keyword.other.unit"], s.keyword, kw),
+    t("Imports", ["keyword.control.import", "keyword.control.export", "keyword.control.from", "keyword.import", "keyword.control.as"], s.keyword, kw),
     t("Operators & punctuation", ["keyword.operator", "punctuation.accessor", "punctuation.separator", "punctuation.terminator", "punctuation.section", "meta.brace", "punctuation.definition.parameters", "punctuation.definition.block"], s.op),
     t("Word operators", ["keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python", "keyword.operator.word", "storage.type.function.arrow", "keyword.operator.typeof", "keyword.operator.instanceof"], s.keyword),
     t("Strings", ["string", "string.quoted", "punctuation.definition.string", "string.template"], s.string),
@@ -684,7 +696,8 @@ function semanticTokenColors(p) {
     enumMember: s.number,
     event: s.func, function: s.func, method: s.func, "function.defaultLibrary": s.func,
     macro: s.type, decorator: { foreground: s.type, italic: true },
-    keyword: s.keyword, modifier: s.keyword, selfKeyword: { foreground: s.keyword, italic: true },
+    keyword: p.keywordStyle === "bold" ? { foreground: s.keyword, bold: true } : s.keyword,
+    modifier: p.keywordStyle === "bold" ? { foreground: s.keyword, bold: true } : s.keyword, selfKeyword: { foreground: s.keyword, italic: true },
     comment: { foreground: s.comment, italic: true },
     string: s.string, number: s.number, regexp: s.regex, operator: s.op, label: s.keyword,
     lifetime: { foreground: s.regex, italic: true },
@@ -701,6 +714,16 @@ function audit(p) {
   need("fg", p.fg, p.bg, 9); need("fg/sidebar", p.fg, p.bg2, 9);
   need("muted", p.muted, p.bg2, 4.5); need("faint (line numbers)", p.faint, p.bg, 2.2);
   need("button text", p.accentFg, p.accent, 4.5);
+  // Panel edges must stay visible on LCD/LED panels that lift blacks and
+  // wash out near-whites, not just on OLED.
+  need("border/editor", p.border, p.bg, 1.15);
+  need("line highlight/menus (bg3)", p.bg3, p.bg, 1.08);
+  // Terminal: bright variants and the grays tools use for dim text.
+  const brightOf = (c) => mix(c, p.type === "dark" ? "#FFFFFF" : "#000000", p.type === "dark" ? 0.25 : 0.2);
+  for (const [role, c] of Object.entries(p.ansi)) need(`ansi.bright${role}`, brightOf(c), p.bg, 4);
+  need("ansi.brightBlack (dim text)", p.type === "dark" ? p.faint : p.muted, p.bg, p.type === "dark" ? 2.5 : 4.5);
+  if (p.type === "light") need("ansi.white", ansiWhiteLight(p), p.bg, 3);
+  if (p.minimal && p.type === "dark") need("fg not pure white on black (OLED bloom)", "#FFFFFF", p.fg, 1.05);
   return issues;
 }
 

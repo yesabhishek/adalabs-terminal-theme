@@ -116,6 +116,50 @@ pre{margin:0;padding:10px 12px 6px;font:11.5px/1.55 "SF Mono",Menlo,monospace;wh
   <span style="color:#F2A7C3">return</span> <span style="color:#D6D3E6">ui</span><span style="color:#A6A2BC">.</span><span style="color:#9CCFF2">paint</span><span style="color:#A6A2BC">(</span><span style="color:#B8E3B0">"dusk"</span><span style="color:#A6A2BC">, /</span><span style="color:#F59E9E">\w+</span><span style="color:#A6A2BC">/);</span>
 <span style="color:#A6A2BC">}</span></pre>
   <div class="term" style="background:#24222F;border-color:#343143;color:#D6D3E6"><span style="color:#B8E3B0">➜</span> <span style="color:#8FDCD6">~/app</span> <span style="color:#9CCFF2">git:(</span><span style="color:#F59E9E">main</span><span style="color:#9CCFF2">)</span> <span style="color:#F5C890">npm</span> test</div>
+</div>
+<div class="card" style="background:#000000;border-color:#2A2A2A">
+  <div class="bar" style="background:#000000;border-color:#2A2A2A">
+    <b style="color:#F5F5F5">Mono</b><span class="sw"><i style="background:#F5F5F5"></i><i style="background:#F5F5F5"></i><i style="background:#F5F5F5"></i><i style="background:#C2C2C2"></i><i style="background:#8F8F8F"></i><i style="background:#ADADAD"></i><i style="background:#F28B82"></i></span>
+  </div>
+  <pre style="color:#D9D9D9"><span style="color:#6B6B6B">// pure black and white. grayscale syntax, bold keywords, nothing else</span>
+<span style="color:#F5F5F5;font-weight:700">export async function</span> <span style="color:#F5F5F5;font-weight:700">render</span><span style="color:#7F7F7F">(</span><span style="color:#D9D9D9"><i>theme</i></span><span style="color:#7F7F7F">:</span> <span style="color:#C2C2C2">Theme</span><span style="color:#7F7F7F">) {</span>
+  <span style="color:#F5F5F5;font-weight:700">const</span> <span style="color:#D9D9D9">size</span> <span style="color:#7F7F7F">=</span> <span style="color:#ADADAD">20</span><span style="color:#7F7F7F">;</span>
+  <span style="color:#F5F5F5;font-weight:700">return</span> <span style="color:#D9D9D9">ui</span><span style="color:#7F7F7F">.</span><span style="color:#F5F5F5;font-weight:700">paint</span><span style="color:#7F7F7F">(</span><span style="color:#8F8F8F">"mono"</span><span style="color:#7F7F7F">, /</span><span style="color:#ADADAD">\w+</span><span style="color:#7F7F7F">/);</span>
+<span style="color:#7F7F7F">}</span></pre>
+  <div class="term" style="background:#000000;border-color:#2A2A2A;color:#D9D9D9"><span style="color:#A8D5A2">➜</span> <span style="color:#93CFCF">~/app</span> <span style="color:#9DB8E6">git:(</span><span style="color:#F28B82">main</span><span style="color:#9DB8E6">)</span> <span style="color:#E6CF8F">npm</span> test</div>
+</div>
+<div class="card" style="background:#000000;border-color:#173320">
+  <div class="bar" style="background:#000000;border-color:#173320">
+    <b style="color:#DCFFE4">Phosphor</b><span class="sw"><i style="background:#45F584"></i><i style="background:#45F584"></i><i style="background:#DCFFE4"></i><i style="background:#8FE3C6"></i><i style="background:#C6E88C"></i><i style="background:#7FF0E0"></i><i style="background:#FF7A72"></i></span>
+  </div>
+  <pre style="color:#B4EBC2"><span style="color:#548A63">// green-screen terminal on oled black, softened for all-day reading</span>
+<span style="color:#45F584">export async function</span> <span style="color:#DCFFE4">render</span><span style="color:#74B585">(</span><span style="color:#9CCFAA"><i>theme</i></span><span style="color:#74B585">:</span> <span style="color:#8FE3C6">Theme</span><span style="color:#74B585">) {</span>
+  <span style="color:#45F584">const</span> <span style="color:#B4EBC2">size</span> <span style="color:#74B585">=</span> <span style="color:#7FF0E0">20</span><span style="color:#74B585">;</span>
+  <span style="color:#45F584">return</span> <span style="color:#B4EBC2">ui</span><span style="color:#74B585">.</span><span style="color:#DCFFE4">paint</span><span style="color:#74B585">(</span><span style="color:#C6E88C">"phosphor"</span><span style="color:#74B585">, /</span><span style="color:#E0F57A">\w+</span><span style="color:#74B585">/);</span>
+<span style="color:#74B585">}</span></pre>
+  <div class="term" style="background:#000000;border-color:#173320;color:#B4EBC2"><span style="color:#45F584">➜</span> <span style="color:#5EEBD3">~/app</span> <span style="color:#78BFFF">git:(</span><span style="color:#FF7A72">main</span><span style="color:#78BFFF">)</span> <span style="color:#E8E07A">npm</span> test</div>
+</div>
+<div class="card" style="background:#0B0905;border-color:#2C2214">
+  <div class="bar" style="background:#070603;border-color:#2C2214">
+    <b style="color:#FFEACB">Amber</b><span class="sw"><i style="background:#FFB224"></i><i style="background:#FFB224"></i><i style="background:#FFF0D6"></i><i style="background:#F5A266"></i><i style="background:#D8CB8C"></i><i style="background:#FF9166"></i><i style="background:#FF7062"></i></span>
+  </div>
+  <pre style="color:#F0D4A4"><span style="color:#8C7350">// amber-monitor glow on warm black, easy on the eyes at night</span>
+<span style="color:#FFB224">export async function</span> <span style="color:#FFF0D6">render</span><span style="color:#BF9C6A">(</span><span style="color:#E0BC8A"><i>theme</i></span><span style="color:#BF9C6A">:</span> <span style="color:#F5A266">Theme</span><span style="color:#BF9C6A">) {</span>
+  <span style="color:#FFB224">const</span> <span style="color:#F0D4A4">size</span> <span style="color:#BF9C6A">=</span> <span style="color:#FF9166">20</span><span style="color:#BF9C6A">;</span>
+  <span style="color:#FFB224">return</span> <span style="color:#F0D4A4">ui</span><span style="color:#BF9C6A">.</span><span style="color:#FFF0D6">paint</span><span style="color:#BF9C6A">(</span><span style="color:#D8CB8C">"amber"</span><span style="color:#BF9C6A">, /</span><span style="color:#FFD866">\w+</span><span style="color:#BF9C6A">/);</span>
+<span style="color:#BF9C6A">}</span></pre>
+  <div class="term" style="background:#0B0905;border-color:#2C2214;color:#F0D4A4"><span style="color:#B8D97A">➜</span> <span style="color:#8CCFC0">~/app</span> <span style="color:#8FB0E0">git:(</span><span style="color:#FF7062">main</span><span style="color:#8FB0E0">)</span> <span style="color:#FFC94D">npm</span> test</div>
+</div>
+<div class="card" style="background:#07090D;border-color:#1C2531">
+  <div class="bar" style="background:#040609;border-color:#1C2531">
+    <b style="color:#F0F7FF">Frost</b><span class="sw"><i style="background:#7CD3FF"></i><i style="background:#7CD3FF"></i><i style="background:#EAF5FF"></i><i style="background:#A9C2FF"></i><i style="background:#9FE6DD"></i><i style="background:#C4B5FF"></i><i style="background:#FF808A"></i></span>
+  </div>
+  <pre style="color:#D3E2EF"><span style="color:#62778B">// ice-blue ink on blue-black, cool and crisp on any panel</span>
+<span style="color:#7CD3FF">export async function</span> <span style="color:#EAF5FF">render</span><span style="color:#8FA3B6">(</span><span style="color:#B6CADC"><i>theme</i></span><span style="color:#8FA3B6">:</span> <span style="color:#A9C2FF">Theme</span><span style="color:#8FA3B6">) {</span>
+  <span style="color:#7CD3FF">const</span> <span style="color:#D3E2EF">size</span> <span style="color:#8FA3B6">=</span> <span style="color:#C4B5FF">20</span><span style="color:#8FA3B6">;</span>
+  <span style="color:#7CD3FF">return</span> <span style="color:#D3E2EF">ui</span><span style="color:#8FA3B6">.</span><span style="color:#EAF5FF">paint</span><span style="color:#8FA3B6">(</span><span style="color:#9FE6DD">"frost"</span><span style="color:#8FA3B6">, /</span><span style="color:#86F0D0">\w+</span><span style="color:#8FA3B6">/);</span>
+<span style="color:#8FA3B6">}</span></pre>
+  <div class="term" style="background:#07090D;border-color:#1C2531;color:#D3E2EF"><span style="color:#8FE3B0">➜</span> <span style="color:#7CD3FF">~/app</span> <span style="color:#7CB4FF">git:(</span><span style="color:#FF808A">main</span><span style="color:#7CB4FF">)</span> <span style="color:#F0D58C">npm</span> test</div>
 </div></div><div class="col"><div class="card" style="background:#FFFFFF;border-color:#E5E5E5">
   <div class="bar" style="background:#F7F7F7;border-color:#E5E5E5">
     <b style="color:#000000">Snow</b><span class="sw"><i style="background:#111111"></i><i style="background:#0B57D0"></i><i style="background:#00717C"></i><i style="background:#7B2CBF"></i><i style="background:#1A7F37"></i><i style="background:#A85400"></i><i style="background:#C62828"></i></span>
@@ -225,4 +269,48 @@ pre{margin:0;padding:10px 12px 6px;font:11.5px/1.55 "SF Mono",Menlo,monospace;wh
   <span style="color:#2C4C85">return</span> <span style="color:#262522">ui</span><span style="color:#4F4D47">.</span><span style="color:#1A5C5C">paint</span><span style="color:#4F4D47">(</span><span style="color:#3A6419">"stone"</span><span style="color:#4F4D47">, /</span><span style="color:#932C4B">\w+</span><span style="color:#4F4D47">/);</span>
 <span style="color:#4F4D47">}</span></pre>
   <div class="term" style="background:#E3E2DE;border-color:#C9C8C1;color:#262522"><span style="color:#3A6419">➜</span> <span style="color:#1A5C5C">~/app</span> <span style="color:#2C4C85">git:(</span><span style="color:#9E2F2F">main</span><span style="color:#2C4C85">)</span> <span style="color:#7A5200">npm</span> test</div>
+</div>
+<div class="card" style="background:#FAFAF9;border-color:#D9D9D5">
+  <div class="bar" style="background:#F1F1EF;border-color:#D9D9D5">
+    <b style="color:#000000">Porcelain</b><span class="sw"><i style="background:#111111"></i><i style="background:#000000"></i><i style="background:#000000"></i><i style="background:#3D3D3D"></i><i style="background:#666666"></i><i style="background:#555555"></i><i style="background:#B3261E"></i></span>
+  </div>
+  <pre style="color:#1C1C1C"><span style="color:#858585">// black on off-white. grayscale syntax, bold keywords, nothing else</span>
+<span style="color:#000000;font-weight:700">export async function</span> <span style="color:#000000;font-weight:700">render</span><span style="color:#6E6E6E">(</span><span style="color:#1C1C1C"><i>theme</i></span><span style="color:#6E6E6E">:</span> <span style="color:#3D3D3D">Theme</span><span style="color:#6E6E6E">) {</span>
+  <span style="color:#000000;font-weight:700">const</span> <span style="color:#1C1C1C">size</span> <span style="color:#6E6E6E">=</span> <span style="color:#555555">20</span><span style="color:#6E6E6E">;</span>
+  <span style="color:#000000;font-weight:700">return</span> <span style="color:#1C1C1C">ui</span><span style="color:#6E6E6E">.</span><span style="color:#000000;font-weight:700">paint</span><span style="color:#6E6E6E">(</span><span style="color:#666666">"porcelain"</span><span style="color:#6E6E6E">, /</span><span style="color:#555555">\w+</span><span style="color:#6E6E6E">/);</span>
+<span style="color:#6E6E6E">}</span></pre>
+  <div class="term" style="background:#FAFAF9;border-color:#D9D9D5;color:#1C1C1C"><span style="color:#2E7D32">➜</span> <span style="color:#0F6E73">~/app</span> <span style="color:#1F5FAD">git:(</span><span style="color:#B3261E">main</span><span style="color:#1F5FAD">)</span> <span style="color:#8A6100">npm</span> test</div>
+</div>
+<div class="card" style="background:#FBFCFA;border-color:#D5E0D8">
+  <div class="bar" style="background:#F1F5F1;border-color:#D5E0D8">
+    <b style="color:#06130A">Fern</b><span class="sw"><i style="background:#0A7A3A"></i><i style="background:#0A7A3A"></i><i style="background:#0F3D22"></i><i style="background:#1F6B5C"></i><i style="background:#5A6614"></i><i style="background:#2D6E1F"></i><i style="background:#B3261E"></i></span>
+  </div>
+  <pre style="color:#14261A"><span style="color:#6E8575">// deep green ink on white, the light twin of phosphor</span>
+<span style="color:#0A7A3A">export async function</span> <span style="color:#0F3D22">render</span><span style="color:#506656">(</span><span style="color:#3A5544"><i>theme</i></span><span style="color:#506656">:</span> <span style="color:#1F6B5C">Theme</span><span style="color:#506656">) {</span>
+  <span style="color:#0A7A3A">const</span> <span style="color:#14261A">size</span> <span style="color:#506656">=</span> <span style="color:#2D6E1F">20</span><span style="color:#506656">;</span>
+  <span style="color:#0A7A3A">return</span> <span style="color:#14261A">ui</span><span style="color:#506656">.</span><span style="color:#0F3D22">paint</span><span style="color:#506656">(</span><span style="color:#5A6614">"fern"</span><span style="color:#506656">, /</span><span style="color:#6E7A00">\w+</span><span style="color:#506656">/);</span>
+<span style="color:#506656">}</span></pre>
+  <div class="term" style="background:#FBFCFA;border-color:#D5E0D8;color:#14261A"><span style="color:#0A7A3A">➜</span> <span style="color:#0F6E6E">~/app</span> <span style="color:#1F5F9B">git:(</span><span style="color:#B3261E">main</span><span style="color:#1F5F9B">)</span> <span style="color:#7A6200">npm</span> test</div>
+</div>
+<div class="card" style="background:#FBFBFD;border-color:#D8DCEB">
+  <div class="bar" style="background:#F2F3F8;border-color:#D8DCEB">
+    <b style="color:#070B1F">Indigo</b><span class="sw"><i style="background:#2E40C8"></i><i style="background:#2E40C8"></i><i style="background:#111845"></i><i style="background:#4E3AAE"></i><i style="background:#1D5A87"></i><i style="background:#5B37A0"></i><i style="background:#B42838"></i></span>
+  </div>
+  <pre style="color:#151A33"><span style="color:#737A99">// fountain-pen indigo on white paper, quiet and precise</span>
+<span style="color:#2E40C8">export async function</span> <span style="color:#111845">render</span><span style="color:#555C7A">(</span><span style="color:#3B4470"><i>theme</i></span><span style="color:#555C7A">:</span> <span style="color:#4E3AAE">Theme</span><span style="color:#555C7A">) {</span>
+  <span style="color:#2E40C8">const</span> <span style="color:#151A33">size</span> <span style="color:#555C7A">=</span> <span style="color:#5B37A0">20</span><span style="color:#555C7A">;</span>
+  <span style="color:#2E40C8">return</span> <span style="color:#151A33">ui</span><span style="color:#555C7A">.</span><span style="color:#111845">paint</span><span style="color:#555C7A">(</span><span style="color:#1D5A87">"indigo"</span><span style="color:#555C7A">, /</span><span style="color:#2F5FB0">\w+</span><span style="color:#555C7A">/);</span>
+<span style="color:#555C7A">}</span></pre>
+  <div class="term" style="background:#FBFBFD;border-color:#D8DCEB;color:#151A33"><span style="color:#2B7245">➜</span> <span style="color:#0B6584">~/app</span> <span style="color:#2E40C8">git:(</span><span style="color:#B42838">main</span><span style="color:#2E40C8">)</span> <span style="color:#845E00">npm</span> test</div>
+</div>
+<div class="card" style="background:#FBFAF7;border-color:#DDD8CF">
+  <div class="bar" style="background:#F3F1EC;border-color:#DDD8CF">
+    <b style="color:#0A0907">Vermilion</b><span class="sw"><i style="background:#C8321C"></i><i style="background:#C02E1A"></i><i style="background:#0A0907"></i><i style="background:#34302B"></i><i style="background:#6E6860"></i><i style="background:#A63A1E"></i><i style="background:#B8281A"></i></span>
+  </div>
+  <pre style="color:#1E1C19"><span style="color:#857F75">// black ink and a single vermilion stamp on warm white</span>
+<span style="color:#C02E1A">export async function</span> <span style="color:#0A0907">render</span><span style="color:#6B665E">(</span><span style="color:#5A554E"><i>theme</i></span><span style="color:#6B665E">:</span> <span style="color:#34302B">Theme</span><span style="color:#6B665E">) {</span>
+  <span style="color:#C02E1A">const</span> <span style="color:#1E1C19">size</span> <span style="color:#6B665E">=</span> <span style="color:#A63A1E">20</span><span style="color:#6B665E">;</span>
+  <span style="color:#C02E1A">return</span> <span style="color:#1E1C19">ui</span><span style="color:#6B665E">.</span><span style="color:#0A0907">paint</span><span style="color:#6B665E">(</span><span style="color:#6E6860">"vermilion"</span><span style="color:#6B665E">, /</span><span style="color:#8C3A2A">\w+</span><span style="color:#6B665E">/);</span>
+<span style="color:#6B665E">}</span></pre>
+  <div class="term" style="background:#FBFAF7;border-color:#DDD8CF;color:#1E1C19"><span style="color:#3A7029">➜</span> <span style="color:#1F6A6E">~/app</span> <span style="color:#2F5A8F">git:(</span><span style="color:#B8281A">main</span><span style="color:#2F5A8F">)</span> <span style="color:#875F00">npm</span> test</div>
 </div></div></div></body></html>

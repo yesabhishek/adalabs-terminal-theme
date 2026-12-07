@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const card = (p) => {
   const s = p.syntax;
-  const c = (color, text) => `<span style="color:${color}">${text}</span>`;
+  const c = (color, text) => `<span style="color:${color}${color === s.keyword && p.keywordStyle === "bold" ? ";font-weight:700" : ""}">${text}</span>`;
   const code = [
     `${c(s.comment, "// " + p.blurb.toLowerCase().replace(/\.$/, ""))}`,
     `${c(s.keyword, "export async function")} ${c(s.func, "render")}${c(s.op, "(")}${c(s.prop, "<i>theme</i>")}${c(s.op, ":")} ${c(s.type, "Theme")}${c(s.op, ") {")}`,
