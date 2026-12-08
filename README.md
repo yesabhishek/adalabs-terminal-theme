@@ -1,112 +1,84 @@
 # AdaLabs Terminal
 
-Twenty-eight hand-tuned VS Code themes, **14 dark and 14 light**. They run from OLED black through slate and espresso, and from pure white through paper and sepia, plus a minimalist set: black and white, green-screen, amber and single-ink themes.
+Fourteen hand-tuned VS Code themes in **seven dark and light pairs**. Every theme follows the same few rules: calm, near-neutral surfaces, three levels of text, hairline borders, one accent used sparingly, and syntax colors that match the warmth of the background.
 
 Each theme comes from a single palette. The editor, sidebar, tabs, status bar, terminal ANSI colors, bracket pairs, outline icons, diff and git states, and syntax all match each other. Switching themes changes the mood, not what each color means.
 
 <p align="center">
-  <img src="assets/screenshots/obsidian.png" width="49%" alt="AdaLabs Obsidian">
-  <img src="assets/screenshots/paper.png" width="49%" alt="AdaLabs Paper">
+  <img src="assets/screenshots/studio.png" width="49%" alt="AdaLabs Studio">
+  <img src="assets/screenshots/ivory.png" width="49%" alt="AdaLabs Ivory">
 </p>
 
-![All twenty-eight AdaLabs Terminal themes](assets/preview.png)
+![All fourteen AdaLabs Terminal themes](assets/preview.png)
 
 ## The range
 
-| Dark | Feel | Light | Feel |
+Each family has a dark theme and its light twin, so you can switch with your OS and keep the same feel.
+
+| Family | Dark | Light | Feel |
 | --- | --- | --- | --- |
-| **Obsidian** | OLED true black, crisp cool syntax | **Snow** | Pure white, monochrome chrome |
-| **Carbon** | Neutral graphite, ember-orange accent | **Paper** | Warm notebook paper, burnt-orange ink |
-| **Slate** | Blue-gray slate, calm for long sessions | **Linen** | Soft cream with deep teal |
-| **Ink** | Midnight navy, violet ink | **Sepia** | Aged parchment, warmest and easiest on the eyes |
-| **Graphite** | Soft mid-gray, low glare | **Mist** | Cool gray-white, clear blue |
-| **Espresso** | Roasted brown-black, caramel | **Cloud** | Light slate blue-gray |
-| **Moss** | Forest green-black, organic | **Sage** | Pale sage, restful |
-| **Plum** | Aubergine with orchid and peach | **Blush** | Rose off-white, raspberry |
-| **Abyss** | Deep-sea teal, bioluminescent cyan | **Lavender** | Lilac wash, electric violet |
-| **Dusk** | Low-contrast twilight violet-gray | **Stone** | Dim concrete gray for all-day use |
-
-### Minimal
-
-One ink color on black or white. Syntax is told apart by lightness rather than a rainbow of hues, while the terminal keeps real (muted) red, green and yellow, so diffs and test output still read at a glance.
-
-| Dark | Feel | Light | Feel |
-| --- | --- | --- | --- |
-| **Mono** | Pure black and white, bold keywords | **Porcelain** | Black on off-white, bold keywords |
-| **Phosphor** | Green-screen terminal on OLED black | **Fern** | Deep green ink on white |
-| **Amber** | Amber monitor on warm black | **Indigo** | Fountain-pen blue on white |
-| **Frost** | Ice blue on blue-black | **Vermilion** | Black ink with a single red accent |
-
-They are tuned to hold up on any panel:
-
-- **OLED:** Mono and Phosphor use true `#000000` backgrounds, but text never goes to pure white, which blooms and smears on OLED.
-- **LCD / LED:** panel borders and surface steps are strong enough to survive the raised blacks and washed-out whites of IPS and VA panels.
-- **Bright rooms:** the light themes sit just off pure white to cut glare.
+| **Monochrome** | **Onyx** | **Snow** | Black and white chrome with no accent, sharp saturated syntax |
+| **Pastel** | **Studio** | **Daylight** | Neutral gray, darker side panels, soft teal, peach and pink syntax |
+| **Clay** | **Ember** | **Ivory** | Warm charcoal and ivory paper with a terracotta accent |
+| **Indigo** | **Nightfall** | **Glacier** | Blue-black and cool blue-white, hairline borders, indigo accent |
+| **Notebook** | **Charcoal** | **Paper** | Soft gray text, warm-gray sidebar, muted named colors |
+| **Classic** | **Midnight** | **Canvas** | Navy-black and crisp white, red and coral keywords, blue constants |
+| **System** | **Titanium** | **Pearl** | Cool slate and bright white, system blue, bold keywords |
 
 ## Screenshots
 
 These are rendered from the generated theme files. The sidebar, git colors, tabs, syntax, bracket pairs, terminal ANSI colors and status bar all come from each theme's own palette.
 
-<details open>
-<summary><b>Dark themes</b></summary>
-
 <table>
-<tr><td width="50%"><img src="assets/screenshots/obsidian.png" alt="AdaLabs Obsidian"><br><b>Obsidian</b>: OLED true black with crisp, cool syntax.</td><td width="50%"><img src="assets/screenshots/carbon.png" alt="AdaLabs Carbon"><br><b>Carbon</b>: Neutral graphite black with an ember-orange accent.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/slate.png" alt="AdaLabs Slate"><br><b>Slate</b>: Blue-gray slate, calm and balanced for long sessions.</td><td width="50%"><img src="assets/screenshots/ink.png" alt="AdaLabs Ink"><br><b>Ink</b>: Deep midnight navy with violet ink highlights.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/graphite.png" alt="AdaLabs Graphite"><br><b>Graphite</b>: Soft mid-gray for bright rooms and lower glare.</td><td width="50%"><img src="assets/screenshots/espresso.png" alt="AdaLabs Espresso"><br><b>Espresso</b>: Warm roasted brown-black with caramel accents.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/moss.png" alt="AdaLabs Moss"><br><b>Moss</b>: Forest-floor green-black, organic and quiet.</td><td width="50%"><img src="assets/screenshots/plum.png" alt="AdaLabs Plum"><br><b>Plum</b>: Aubergine dark with orchid and peach highlights.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/abyss.png" alt="AdaLabs Abyss"><br><b>Abyss</b>: Deep-sea teal black with bioluminescent cyan.</td><td width="50%"><img src="assets/screenshots/dusk.png" alt="AdaLabs Dusk"><br><b>Dusk</b>: Low-contrast twilight violet-gray with rose accents.</td></tr>
+<tr><th width="50%">Dark</th><th width="50%">Light</th></tr>
+<tr><td><img src="assets/screenshots/onyx.png" alt="AdaLabs Onyx"><br><b>Onyx</b>: Monochrome chrome on deep black, with crisp rose, lilac and green syntax.</td><td><img src="assets/screenshots/snow.png" alt="AdaLabs Snow"><br><b>Snow</b>: Pure white, black-and-gray chrome, sharp saturated syntax.</td></tr>
+<tr><td><img src="assets/screenshots/studio.png" alt="AdaLabs Studio"><br><b>Studio</b>: Neutral gray editor, darker side panels and soft pastel syntax.</td><td><img src="assets/screenshots/daylight.png" alt="AdaLabs Daylight"><br><b>Daylight</b>: Off-white neutral with gray chrome and Studio's hues, deepened for light.</td></tr>
+<tr><td><img src="assets/screenshots/ember.png" alt="AdaLabs Ember"><br><b>Ember</b>: Warm charcoal with a terracotta accent and earthy, low-glare syntax.</td><td><img src="assets/screenshots/ivory.png" alt="AdaLabs Ivory"><br><b>Ivory</b>: Warm ivory paper, clay-orange accent and calm, bookish syntax.</td></tr>
+<tr><td><img src="assets/screenshots/nightfall.png" alt="AdaLabs Nightfall"><br><b>Nightfall</b>: Blue-black surfaces, hairline borders and an electric indigo accent.</td><td><img src="assets/screenshots/glacier.png" alt="AdaLabs Glacier"><br><b>Glacier</b>: Cool blue-white, crisp borders and an indigo accent.</td></tr>
+<tr><td><img src="assets/screenshots/charcoal.png" alt="AdaLabs Charcoal"><br><b>Charcoal</b>: Dim neutral gray with soft text and muted, named-color syntax.</td><td><img src="assets/screenshots/paper.png" alt="AdaLabs Paper"><br><b>Paper</b>: White page, warm-gray sidebar and soft, muted named colors.</td></tr>
+<tr><td><img src="assets/screenshots/midnight.png" alt="AdaLabs Midnight"><br><b>Midnight</b>: Deep navy-black with coral keywords and sky-blue constants.</td><td><img src="assets/screenshots/canvas.png" alt="AdaLabs Canvas"><br><b>Canvas</b>: Crisp white with cool-gray chrome, red keywords and navy strings.</td></tr>
+<tr><td><img src="assets/screenshots/titanium.png" alt="AdaLabs Titanium"><br><b>Titanium</b>: Cool slate dark, bold pink keywords and a clean system blue.</td><td><img src="assets/screenshots/pearl.png" alt="AdaLabs Pearl"><br><b>Pearl</b>: Bright white, soft gray sidebar and bold magenta keywords.</td></tr>
 </table>
 
-</details>
+## The rules
 
-<details open>
-<summary><b>Minimal themes</b></summary>
-
-<table>
-<tr><td width="50%"><img src="assets/screenshots/mono.png" alt="AdaLabs Mono"><br><b>Mono</b>: Pure black and white. Grayscale syntax, bold keywords, nothing else.</td><td width="50%"><img src="assets/screenshots/porcelain.png" alt="AdaLabs Porcelain"><br><b>Porcelain</b>: Black on off-white. Grayscale syntax, bold keywords, nothing else.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/phosphor.png" alt="AdaLabs Phosphor"><br><b>Phosphor</b>: Green-screen terminal on OLED black, softened for all-day reading.</td><td width="50%"><img src="assets/screenshots/fern.png" alt="AdaLabs Fern"><br><b>Fern</b>: Deep green ink on white, the light twin of Phosphor.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/amber.png" alt="AdaLabs Amber"><br><b>Amber</b>: Amber-monitor glow on warm black, easy on the eyes at night.</td><td width="50%"><img src="assets/screenshots/indigo.png" alt="AdaLabs Indigo"><br><b>Indigo</b>: Fountain-pen indigo on white paper, quiet and precise.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/frost.png" alt="AdaLabs Frost"><br><b>Frost</b>: Ice-blue ink on blue-black, cool and crisp on any panel.</td><td width="50%"><img src="assets/screenshots/vermilion.png" alt="AdaLabs Vermilion"><br><b>Vermilion</b>: Black ink and a single vermilion stamp on warm white.</td></tr>
-</table>
-
-</details>
-
-<details>
-<summary><b>Light themes</b></summary>
-
-<table>
-<tr><td width="50%"><img src="assets/screenshots/snow.png" alt="AdaLabs Snow"><br><b>Snow</b>: Pure white, monochrome chrome, maximum clarity.</td><td width="50%"><img src="assets/screenshots/paper.png" alt="AdaLabs Paper"><br><b>Paper</b>: Warm notebook paper with burnt-orange ink.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/linen.png" alt="AdaLabs Linen"><br><b>Linen</b>: Soft cream linen with deep teal accents.</td><td width="50%"><img src="assets/screenshots/sepia.png" alt="AdaLabs Sepia"><br><b>Sepia</b>: Aged parchment, the most eye-friendly warm light.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/mist.png" alt="AdaLabs Mist"><br><b>Mist</b>: Cool morning gray-white with a clear blue accent.</td><td width="50%"><img src="assets/screenshots/cloud.png" alt="AdaLabs Cloud"><br><b>Cloud</b>: Light slate blue-gray, a softer alternative to white.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/sage.png" alt="AdaLabs Sage"><br><b>Sage</b>: Pale sage green, restful like a studio wall.</td><td width="50%"><img src="assets/screenshots/blush.png" alt="AdaLabs Blush"><br><b>Blush</b>: Rose-tinted off-white with raspberry accents.</td></tr>
-<tr><td width="50%"><img src="assets/screenshots/lavender.png" alt="AdaLabs Lavender"><br><b>Lavender</b>: Lilac-washed light with electric violet accents.</td><td width="50%"><img src="assets/screenshots/stone.png" alt="AdaLabs Stone"><br><b>Stone</b>: Dim warm concrete gray, low-glare light for all-day use.</td></tr>
-</table>
-
-</details>
+- **Panels stay in the background.** Surfaces step by a few percent of lightness, never by hue, so the code is the brightest thing on screen.
+- **Three levels of text.** Primary, secondary and faint gray carry the hierarchy, not colored labels.
+- **One accent, used sparingly.** It marks focus, the cursor, the active tab and badges. The Monochrome pair uses none at all.
+- **Hairline borders.** Visible on LCD and OLED, but never a heavy frame.
+- **Syntax matches the room.** Warm themes get warm syntax and cool themes get cool. Soft pastels on dark, the same hues deepened on light.
 
 ## One palette, everywhere
 
 - **Workbench:** activity bar, sidebar, tabs, title bar, command center, status bar, menus, quick pick, notifications, settings, and chat all use the same surfaces and accent.
-- **Terminal:** the 16 ANSI colors come from the theme's own syntax colors, so `git status` looks like your diff gutter.
+- **Terminal:** the 16 ANSI colors come from the theme's own palette, so `git status` looks like your diff gutter.
 - **Syntax:** fixed roles in every theme. Keywords, functions, types, strings, numbers, properties, comments and regex each keep their role, and each theme tunes the hues. Includes TextMate and semantic tokens.
 - **Everything else:** bracket-pair colors, outline and suggest icons, diff and merge, debug, testing, notebooks, minimap and scrollbars.
 
-Every syntax color meets WCAG AA (4.5:1) against its background. Comments meet at least 3.5:1, so they recede without becoming unreadable. Terminal colors, including the bright variants, meet 4:1, and panel borders are checked so they stay visible on LCD as well as OLED.
+Body text is at least 9:1 against its background, and every syntax color meets WCAG AA (4.5:1). Comments meet at least 3.5:1, so they recede without becoming unreadable. Terminal colors, including the bright variants, meet 4:1, and panel borders are checked so they stay visible on LCD as well as OLED.
 
 ## Install
 
 1. Open the Extensions view in VS Code and search for **AdaLabs Terminal**.
 2. Install it, then run **Preferences: Color Theme** and pick any **AdaLabs** theme.
 
-Tip: turn on `"window.autoDetectColorScheme": true` and set `workbench.preferredDarkColorTheme` and `workbench.preferredLightColorTheme`. For example, use *AdaLabs Slate* and *AdaLabs Paper*, or *AdaLabs Mono* and *AdaLabs Porcelain*, to follow your OS.
+Tip: turn on `"window.autoDetectColorScheme": true` and set `workbench.preferredDarkColorTheme` and `workbench.preferredLightColorTheme` to the two themes of one family, for example *AdaLabs Ember* and *AdaLabs Ivory*, to follow your OS.
 
-## Upgrading from 1.x
+## Upgrading from 2.x
 
-The numbered shades (Dark 1–5, Light 1–5) were replaced by named themes. The closest matches:
+Version 3 replaces the 28 themes with 14. **Snow** and **Paper** keep their names with new colors. If you used a theme that was removed, VS Code falls back to its default; pick one of these instead:
 
-- Dark 1 → **Obsidian**, Dark 2 → **Carbon**, Dark 5 → **Graphite**
-- Light 1 → **Snow**, Light 5 → **Stone**
+| If you used | Try |
+| --- | --- |
+| Obsidian, Mono, Carbon | **Onyx** |
+| Graphite, Stone | **Studio** |
+| Espresso, Amber | **Ember** |
+| Ink, Plum, Dusk, Frost (dark) | **Nightfall** |
+| Slate, Abyss | **Midnight** |
+| Moss, Phosphor | **Charcoal** |
+| Mist, Cloud, Indigo, Lavender | **Glacier** |
+| Linen, Sepia, Blush, Vermilion | **Ivory** |
+| Sage, Fern, Porcelain | **Paper** or **Pearl** |
 
 ## Development
 

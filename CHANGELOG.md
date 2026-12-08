@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.0.0
+
+- **A new lineup: 14 themes in seven dark and light pairs**, replacing the 28 themes from 2.x.
+  - Monochrome: **Onyx** / **Snow**
+  - Pastel: **Studio** / **Daylight**
+  - Clay: **Ember** / **Ivory**
+  - Indigo: **Nightfall** / **Glacier**
+  - Notebook: **Charcoal** / **Paper**
+  - Classic: **Midnight** / **Canvas**
+  - System: **Titanium** / **Pearl**
+- Every theme follows the same rules: near-neutral surfaces stepped by lightness, three levels of text, hairline borders, one accent used sparingly, and syntax that matches the warmth of the background.
+- Light themes now line up with their dark twins, so OS auto-switching keeps the same feel.
+- **Breaking:** 26 themes were removed (Obsidian, Carbon, Slate, Ink, Graphite, Espresso, Moss, Plum, Abyss, Dusk, Mono, Phosphor, Amber, Frost, Linen, Sepia, Mist, Cloud, Sage, Blush, Lavender, Stone, Porcelain, Fern, Indigo, Vermilion). Snow and Paper keep their names with new colors. See "Upgrading from 2.x" in the README for the closest replacement.
+
 ## 2.1.0
 
 - **Eight new minimalist themes**, built around one ink color with syntax told apart by lightness instead of hue:
