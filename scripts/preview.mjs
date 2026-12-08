@@ -35,6 +35,7 @@ writeFileSync(join(root, "assets", "preview.html"), `<!doctype html><html><head>
 body{margin:0;padding:28px;background:linear-gradient(90deg,#0b0b0c 50%,#efeae0 50%);font-family:-apple-system,system-ui,sans-serif;width:1544px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col>.card:last-child:nth-child(odd){grid-column:1/-1}
 .card{border:1px solid;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px #0003}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid;font-size:13px}
 .sw i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
